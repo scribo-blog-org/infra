@@ -56,7 +56,7 @@ nginx looks at `server_name` first, then at the path, and hands the request to t
 | --- | --- |
 | `/`, pages, `/_next` | `<stack>-frontend:3000`. If the frontend does not answer, nginx serves the status page |
 | `/status` | the same page, always from nginx. Its script probes `/`, `/health` and `/ws`; the operator block calls `/status/api/` |
-| `/api`, `/api/...` | `<stack>-backend:3001` |
+| `/api`, `/api/...` | `<stack>-backend:3001`. The page that documents the API is the frontend's `/api-docs` |
 | `/health` | `<stack>-backend:3001` |
 | `/ws` | `<stack>-socket:3002` |
 | `/uploads/` | the environment's uploads directory, read-only, straight from disk |
